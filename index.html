@@ -14,14 +14,14 @@
 <body>
   <header class="hero" id="top">
     <nav class="topbar" aria-label="页面导航">
-      <a class="brand" href="#top">❄️ ALTAY BOOK</a>
+      <a class="brand" href="#top">❄️ ALTAY SNOWBOOK</a>
       <div class="nav-links"><a href="#snow">🎿 雪况</a><a href="#map">🗺️ 地图</a><a href="#flight">✈️ 航班</a><a href="#day1">📅 行程</a><a href="#ski">🎿 准备</a><a href="#shoot">🎬 拍摄</a></div>
     </nav>
     <div class="hero-content">
       <div><p class="eyebrow">2026.12.07 — 12.22</p><h1>阿勒泰冬日旅行手册</h1></div>
       <section class="airport-board" aria-labelledby="focus-label">
-        <div class="board-label"><span class="status-dot"></span><b id="focus-label">此刻关注 · NOW</b><span class="board-clock" id="board-clock">--:--</span></div>
-        <div class="board-row"><span>DEPARTURE</span><strong><i id="days-left">--</i> DAYS</strong></div>
+        <div class="board-label"><span class="status-dot"></span><b id="focus-label">行前看板 · PRE-FLIGHT</b><span class="board-clock" id="board-clock">--:--</span></div>
+        <div class="board-row"><span>DAYS TO ALTAY</span><strong><i id="days-left">--</i> DAYS</strong></div>
         <div class="board-ticker"><span>确认家人行程　·　雪场　·　住宿　·　返程航班</span></div>
       </section>
     </div>
@@ -41,27 +41,27 @@
     </section>
 
     <section class="section" id="map">
-      <div class="section-head"><div><p class="eyebrow dark">XINJIANG MAP</p><h2>🗺️ 新疆雪场地图</h2></div><p>只保留新疆轮廓与这次可能涉及的地点。点击标记看简介。</p></div>
-      <div class="sketch-map" aria-label="手绘新疆地图，标注阿勒泰、禾木、丝绸之路、可可托海和将军山">
-        <svg viewBox="0 0 920 500" role="img" aria-label="新疆手绘轮廓地图">
-          <defs><filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" result="noise"/><feBlend in="SourceGraphic" in2="noise" mode="multiply"/></filter></defs>
-          <path class="xinjiang-shape" d="M155 122 L229 72 L330 78 L404 49 L512 69 L578 110 L670 100 L716 139 L797 167 L832 225 L799 270 L838 318 L792 363 L713 374 L666 421 L583 407 L526 447 L446 413 L382 425 L327 385 L241 371 L202 322 L134 301 L101 245 L130 199 Z"/>
-          <path class="sketch-line" d="M142 128 Q248 89 345 96 M118 250 Q252 318 374 391 M581 116 Q688 144 803 221"/>
-          <text x="172" y="174" class="map-note">天山以北 · 冬日雪线</text>
-          <text x="484" y="292" class="map-title">新 疆</text>
-          <path class="mountain" d="M335 280 l25-42 24 35 32-54 39 61 M650 212 l20-34 20 29 24-43 32 48"/>
-          <g class="compass" transform="translate(105 86)"><text x="0" y="-10">北</text><path d="M8 4 L8 49 M8 4 L0 20 M8 4 L16 20"/></g>
+      <div class="section-head"><div><p class="eyebrow dark">XINJIANG MAP</p><h2>🗺️ 新疆雪场地图</h2></div></div>
+      <div class="sketch-map outline-only">
+        <div class="map-edition"><span>ALTAY SNOW ATLAS</span><b>DEC · 2026</b></div>
+        <div class="map-controls" aria-label="地图缩放控制">
+          <button type="button" id="map-zoom-in" aria-label="放大地图">＋</button>
+          <button type="button" id="map-zoom-out" aria-label="缩小地图">−</button>
+          <button type="button" id="map-focus-trip" aria-label="回到北疆重点区域" title="回到北疆重点区域"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3"/></svg></button>
+          <button type="button" id="map-show-all" aria-label="显示完整新疆地图" title="显示完整新疆地图"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
+        </div>
+        <svg class="geo-map-svg" id="xinjiang-geo-map" viewBox="170 0 550 400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="xinjiang-map-title xinjiang-map-desc">
+          <title id="xinjiang-map-title">新疆雪场地图</title>
+          <desc id="xinjiang-map-desc">基于 Copernicus 高程数据绘制真实等高线，并按经纬度标注禾木、阿勒泰、将军山、可可托海和丝绸之路滑雪场。</desc>
+          <image class="official-xinjiang-outline" href="assets/xinjiang-outline.svg" x="0" y="0" width="735.822" height="628.992" preserveAspectRatio="xMidYMid meet"></image>
+          <image class="terrain-contours" href="assets/xinjiang-contours.svg" x="0" y="0" width="735.822" height="628.992" preserveAspectRatio="xMidYMid meet"></image>
+          <g id="map-marker-layer" aria-label="雪场与城市点位"></g>
         </svg>
-        <button class="map-pin" data-place="禾木" style="--x:72%;--y:20%"><span>●</span>禾木</button>
-        <button class="map-pin active" data-place="阿勒泰" style="--x:66%;--y:28%"><span>●</span>阿勒泰</button>
-        <button class="map-pin" data-place="将军山" style="--x:62%;--y:35%"><span>●</span>将军山</button>
-        <button class="map-pin" data-place="可可托海" style="--x:79%;--y:38%"><span>●</span>可可托海</button>
-        <button class="map-pin" data-place="丝绸之路" style="--x:50%;--y:69%"><span>●</span>丝绸之路</button>
-        <aside class="map-caption">
-          <div class="map-place-copy"><b id="map-place-name">阿勒泰</b><span id="map-place-note">落地城市，也是将军山所在地</span></div>
-          <div class="map-actions"><a id="map-official" href="https://xjyxw.com/col.jsp?id=103" target="_blank" rel="noopener">官方/服务信息</a><a id="map-amap" href="https://uri.amap.com/search?keyword=%E9%98%BF%E5%8B%92%E6%B3%B0&src=altay-travel-book&callnative=1" target="_blank" rel="noopener">高德地图</a><button id="map-mini" data-mini="雪都一码游">复制小程序名</button></div>
-          <small id="map-mini-hint">微信搜索「雪都一码游」</small>
-        </aside>
+        <p class="map-interaction-hint">拖动查看 · ＋ / − 缩放</p>
+      </div>
+      <div class="resort-map-panel">
+        <div class="resort-tabs" id="resort-tabs" role="tablist" aria-label="地图地点"></div>
+        <article class="resort-detail" id="resort-detail" aria-live="polite"></article>
       </div>
     </section>
 
@@ -85,7 +85,7 @@
       <div class="section-head"><div><p class="eyebrow dark">DAY BY DAY</p><h2>📅 已确认行程</h2></div><p>地点名称可直接打开高德地图；费用和备忘可随时补充。</p></div>
       <article class="day-card">
         <div class="day-header"><div class="date-block"><strong>12.7</strong><span>周一</span></div><div><h3>Day 1 · 深圳出发，抵达阿勒泰</h3><p>深圳宝安 T3 → 阿勒泰雪都机场</p></div></div>
-        <button class="map-toggle" id="day-map-toggle" aria-expanded="false">🗺️ 展开今日地图</button>
+        <button class="map-toggle" id="day-map-toggle" aria-expanded="false">🗺️ 查看当天路线</button>
         <div class="day-map-wrap" id="day-map-wrap"><div id="day-map" class="day-map" aria-label="深圳前往阿勒泰的航班地图"></div></div>
         <div class="timeline" id="timeline"></div>
         <button class="add-row-button" id="add-place">＋ 新增地点 / 餐厅</button>
@@ -111,7 +111,9 @@
 
   <dialog id="place-dialog"><form method="dialog" id="place-form"><div class="dialog-title"><h3>行程地点</h3><button type="button" data-close-place aria-label="关闭">×</button></div><input type="hidden" id="place-id"><label>时间<input id="place-time" placeholder="例如 18:30"></label><label>地点 / 餐厅名称<input id="place-name" required></label><label>备忘<textarea id="place-note" rows="3"></textarea></label><label>费用<input id="place-cost" placeholder="例如 ¥280 / 两人"></label><label>高德地图链接<input id="place-link" type="url" placeholder="不填则按地点名称搜索"></label><div class="dialog-actions"><button type="button" data-close-place>取消</button><button type="button" id="save-place">保存</button></div></form></dialog>
 
-  <footer><span>ALTAY TRAVEL BOOK · 2026</span><a href="#top">回到顶部</a></footer>
+  <dialog class="offline-video-dialog" id="offline-video-dialog"><div class="offline-video-shell"><button class="close-offline-video" type="button" data-close-video aria-label="关闭视频">×</button><video id="offline-video-player" controls playsinline preload="metadata"></video><div class="offline-video-meta"><b id="offline-video-title">参考视频</b><span id="offline-video-duration">站内离线视频</span></div></div></dialog>
+
+  <footer><span>ALTAY SNOWBOOK · DEC 2026</span><a href="#top">回到顶部</a></footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="./app.js"></script>
 </body>
