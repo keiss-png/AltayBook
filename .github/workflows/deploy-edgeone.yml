@@ -30,7 +30,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          PAGES_SOURCE=skills npx -y edgeone@latest makers deploy edgeone-deploy --anonymous --json > edgeone-result.txt 2>&1
+          PAGES_SOURCE=skills npx -y edgeone@latest makers deploy edgeone-deploy --anonymous --site china --area chinese-mainland --json > edgeone-result.txt 2>&1
           status=$?
           echo "exit_code=$status" >> "$GITHUB_OUTPUT"
           exit "$status"
