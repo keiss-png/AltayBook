@@ -1,0 +1,45 @@
+name: Deploy to EdgeOne Makers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Prepare static site
+        run: |
+          mkdir -p edgeone-deploy
+          cp index.html app.js styles.css place-details.css edgeone-deploy/
+          cp -R assets edgeone-deploy/
+
+      - name: Deploy anonymously to EdgeOne Makers
+        id: edgeone
+        shell: bash
+        run: |
+          set +e
+          PAGES_SOURCE=skills npx -y edgeone@latest makers deploy edgeone-deploy --anonymous --json > edgeone-result.txt 2>&1
+          status=$?
+          echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+          exit "$status"
+
+      - name: Save private deployment result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: edgeone-deployment-result
+          path: edgeone-result.txt
+          if-no-files-found: error
+          retention-days: 1
